@@ -259,33 +259,28 @@ export default function App() {
     const { t } = useTranslation('auth')
 
     return (
-        <main className="h-screen w-screen overflow-hidden antialiased selection:bg-amber-500/30 selection:text-amber-200 bg-black">
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black p-4">
-
-                {/* Grille de fond */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-
+        <main className="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200 bg-zinc-950">
+            <div className="flex min-h-screen items-center justify-center px-4 py-8">
                 <div className="w-full max-w-[380px] relative z-10">
 
                     {/* ── Header — logo + titre cliquables vers le dashboard ── */}
 
                     <div className="flex flex-col items-center mb-8">
-                        <div onClick={goToDashboard} className="flex items-center gap-2.5 group shrink-0 mb-2">
-                            <div className="w-12 h-12 rounded-[10px] bg-amber-500/10 border border-amber-500/25 flex items-center justify-center group-hover:bg-amber-500/20 group-hover:text-zinc-300 transition-all">
-                                <img src={logo} className="w-9 h-9 object-cover" />
+                        <button type="button" onClick={goToDashboard} className="flex items-center gap-2 rounded-lg shrink-0 mb-2">
+                            <div className="w-12 h-12 rounded-[10px] bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+                                <img src={logo} className="w-9 h-9 object-cover" alt="" />
                             </div>
                             <span id="logo-text" className="text-xl font-bold text-white tracking-tight" translate="no">
                                 BlockWeb Master
                             </span>
-                        </div>
-                        <p className="text-xs text-zinc-500">
+                        </button>
+                        <p className="text-sm text-zinc-400">
                             {mode === 'forgot' ? t('resetTagline') : t('tagline')}
                         </p>
                     </div>
 
                     {/* ── Card ── */}
-                    <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 relative overflow-hidden">
 
                         {/* ── Tabs (masqués en mode forgot) ── */}
                         {mode !== 'forgot' && (
@@ -377,7 +372,7 @@ export default function App() {
                                     {t('resetDesc')}
                                 </p>
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">{t('email')}</label>
+                                    <label className="text-xs font-medium text-zinc-300">{t('email')}</label>
                                     <div className="relative group">
                                         <Mail width={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-white pointer-events-none" />
                                         <input
@@ -393,7 +388,7 @@ export default function App() {
                                 <button
                                     type="submit"
                                     disabled={isLoading || status === 'success'}
-                                    className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-xs font-bold rounded-lg transition-colors shadow-[0_0_16px_rgba(245,158,11,0.15)] mt-2 flex items-center justify-center gap-2"
+                                    className="w-full py-2.5 bg-[#e9b75d] hover:bg-[#f0c984] disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-sm font-semibold rounded-lg transition-colors mt-2 flex items-center justify-center gap-2"
                                 >
                                     {isLoading
                                         ? <><LoaderCircle className="animate-spin" width="14" /> {t('sending')}</>
@@ -425,7 +420,7 @@ export default function App() {
                                     <div className="w-1/2 shrink-0 pr-3">
                                         <form onSubmit={handleLogin} className="space-y-4">
                                             <div className="space-y-1.5">
-                                                <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">Email</label>
+                                                <label className="text-xs font-medium text-zinc-300">Email</label>
                                                 <div className="relative group">
                                                     <Mail width={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-white pointer-events-none" />
                                                     <input
@@ -441,7 +436,7 @@ export default function App() {
                                             </div>
                                             <div className="space-y-1.5">
                                                 <div className="flex justify-between items-center">
-                                                    <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">{t('password')}</label>
+                                                    <label className="text-xs font-medium text-zinc-300">{t('password')}</label>
                                                     <button
                                                         type="button"
                                                         onClick={() => switchMode('forgot')}
@@ -473,7 +468,7 @@ export default function App() {
                                             <button
                                                 type="submit"
                                                 disabled={isLoading}
-                                                className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-xs font-bold rounded-lg transition-colors shadow-[0_0_16px_rgba(245,158,11,0.15)] mt-2 flex items-center justify-center gap-2"
+                                                className="w-full py-2.5 bg-[#e9b75d] hover:bg-[#f0c984] disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-sm font-semibold rounded-lg transition-colors mt-2 flex items-center justify-center gap-2"
                                             >
                                                 {isLoading && mode === 'login'
                                                     ? <><LoaderCircle className='animate-spin' width="14" /> {t('signingIn')}</>
@@ -487,7 +482,7 @@ export default function App() {
                                     <div className="w-1/2 shrink-0 pl-3">
                                         <form onSubmit={handleRegister} className="space-y-4">
                                             <div className="space-y-1.5">
-                                                <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">{t('username')}</label>
+                                                <label className="text-xs font-medium text-zinc-300">{t('username')}</label>
                                                 <div className="relative group">
                                                     <CircleUser width={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-white pointer-events-none" />
                                                     <input
@@ -501,7 +496,7 @@ export default function App() {
                                                 </div>
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">{t('email')}</label>
+                                                <label className="text-xs font-medium text-zinc-300">{t('email')}</label>
                                                 <div className="relative group">
                                                     <Mail width={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-white pointer-events-none" />
                                                     <input
@@ -515,7 +510,7 @@ export default function App() {
                                                 </div>
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">{t('password')}</label>
+                                                <label className="text-xs font-medium text-zinc-300">{t('password')}</label>
                                                 <div className="relative group">
                                                     <Lock width={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 transition-colors group-focus-within:text-white pointer-events-none" />
                                                     <input
@@ -539,7 +534,7 @@ export default function App() {
                                             <button
                                                 type="submit"
                                                 disabled={isLoading}
-                                                className="w-full py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-xs font-bold rounded-lg transition-colors shadow-[0_0_16px_rgba(245,158,11,0.15)] mt-2 flex items-center justify-center gap-2"
+                                                className="w-full py-2.5 bg-[#e9b75d] hover:bg-[#f0c984] disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 text-sm font-semibold rounded-lg transition-colors mt-2 flex items-center justify-center gap-2"
                                             >
                                                 {isLoading && mode === 'register'
                                                     ? <><LoaderCircle className='animate-spin' width="14" /> {t('creating')}</>

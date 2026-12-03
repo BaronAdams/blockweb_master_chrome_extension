@@ -7,7 +7,6 @@ import { useEffect } from 'react'
 import { sendToBackground } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
 import i18n from '@/lib/i18n'
-import confetti from 'canvas-confetti'
 import { toast } from 'sonner'
 import { CheckCircle2 } from 'lucide-react'
 
@@ -20,7 +19,7 @@ const Layout = () => {
     const { state } = useStateContext();
     const location = useLocation();
 
-    /* ── Welcome confetti + toast (first dashboard visit after onboarding) ── */
+    /* ── Welcome confirmation (first dashboard visit after onboarding) ── */
     useEffect(() => {
         const STORAGE_KEY = 'blockweb_master_state'
         // @ts-ignore
@@ -31,16 +30,6 @@ const Layout = () => {
             // Mark as shown immediately so it never fires twice
             // @ts-ignore
             chrome.storage.local.set({ [STORAGE_KEY]: { ...s, welcomeShown: true } })
-
-            // Confetti burst
-            const burst = () => confetti({
-                particleCount: 120,
-                spread: 80,
-                origin: { y: 0.55 },
-                colors: ['#f59e0b', '#fbbf24', '#ffffff', '#34d399', '#818cf8'],
-            })
-            burst()
-            setTimeout(burst, 350)
 
             // Toast
             toast(to('welcomeTitle'), {
@@ -102,9 +91,9 @@ const Layout = () => {
                 {/* <!-- SIDEBAR --> */}
                 <Sidebar />
                 {/* <!-- MAIN CONTENT --> */}
-                <main className="flex-1 h-full overflow-y-auto bg-black relative">
+                <main className="flex-1 min-w-0 h-full overflow-y-auto bg-zinc-950 relative">
                     {/* <!-- TOP BAR --> */}
-                    <header className="h-16 border-b border-white/5 flex items-center justify-between px-8 sticky top-0 bg-black/80 backdrop-blur-md z-10">
+                    <header className="min-h-16 gap-3 border-b border-white/10 flex flex-wrap items-center justify-between px-4 sm:px-8 py-3 sticky top-0 bg-zinc-950 z-10">
                         {/* @ts-ignore */}
                         <h1 id="page-title" className="text-sm font-medium text-white">{titles[location.pathname]}</h1>
                         <div className='flex gap-3'>
@@ -113,7 +102,7 @@ const Layout = () => {
                                 <div id='auth-buttons'>
                                     <button
                                         onClick={() => openAuthpage()}
-                                        className="px-4 py-2 bg-white hover:bg-zinc-200 text-black text-xs font-medium rounded-lg transition-colors"
+                                        className="px-4 py-2 bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 text-zinc-100 text-xs font-medium rounded-lg transition-colors"
                                     >
                                         {/* <Icon icon="solar:add-square-linear" width="16" /> */}
                                         {tp('login')}
@@ -122,11 +111,11 @@ const Layout = () => {
                             )}
                             {/* Strict Mode Badge */}
                             <div className="flex items-center gap-4">
-                                <div id="strict-status-indicator" className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800">
+                                <div id="strict-status-indicator" className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">
                                     <div id="strict-dot" className={state?.strictModeUntil ?
-                                        "w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.4)] transition-colors"
+                                        "w-2 h-2 rounded-full bg-amber-300 transition-colors"
                                         : "w-2 h-2 rounded-full bg-zinc-600 transition-colors"}></div>
-                                    <span id="strict-text" className={`text-[10px] font-medium ${state?.strictModeUntil ? 'text-green-500' : 'text-zinc-500'} uppercase tracking-wider`}>
+                                    <span id="strict-text" className={`text-xs font-medium ${state?.strictModeUntil ? 'text-amber-200' : 'text-zinc-400'}`}>
                                         {state?.strictModeUntil ? ts('active') : ts('inactive')}
                                     </span>
                                 </div>
@@ -134,7 +123,7 @@ const Layout = () => {
                         </div>
                     </header>
                     <WhatsNewBanner />
-                    <div className="p-8 max-w-5xl mx-auto pb-20">
+                    <div className="px-4 py-6 sm:px-8 max-w-7xl mx-auto pb-16">
                         <Outlet />
                     </div>
                 </main>

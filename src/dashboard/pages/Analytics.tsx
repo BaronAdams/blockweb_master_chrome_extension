@@ -13,7 +13,7 @@ import {
     LineChart, Line,
     PieChart, Pie, Cell,
 } from 'recharts';
-import { Calendar, ChartLine, ChartColumnBig, Globe, Eye, History, Hourglass, Info, Shield, ShieldCheck, Hash } from 'lucide-react';
+import { Briefcase, Calendar, ChartLine, ChartColumnBig, History, Info, ShieldCheck } from 'lucide-react';
 
 /* =========================================================
    PALETTE
@@ -368,37 +368,34 @@ const Analytics: React.FC = () => {
     }
 
     return (
-        <div id="tab-analytics" className="space-y-8 max-w-5xl mx-auto">
+        <div id="tab-analytics" className="space-y-6">
 
             {/* ── Métriques ── */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 {[
-                    { icon: <Globe width="16"/>, label: t('blockedSites'),  value: state?.activeBlockedDomains.length ?? 0 },
-                    { icon: <Hash width="16"/>,      label: t('keywords'),      value: state?.activeBlockedKeywords.length ?? 0 },
-                    { icon: <Hourglass width="16"/>,   label: t('activeProfiles'), value: state?.activeProfiles.filter(p => p.isActive).length ?? 0 },
-                    { icon: <Eye width="16"/>,              label: selectedDay === today ? t('visits') : t('visitsDay', { date: shortDate(selectedDay) }), value: sitesForDay.length },
-                ].map(({ icon, label, value }) => (
-                    <div key={label} className="p-4 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col justify-between h-24">
-                        <div className="flex items-center justify-between text-zinc-500">
-                            {icon}
-                            <span className="text-[10px] uppercase tracking-wide">{label}</span>
-                        </div>
-                        <span className="text-2xl font-semibold text-white tracking-tight">{value}</span>
+                    { label: t('blockedSites'),  value: state?.activeBlockedDomains.length ?? 0 },
+                    { label: t('keywords'),      value: state?.activeBlockedKeywords.length ?? 0 },
+                    { label: t('activeProfiles'), value: state?.activeProfiles.filter(p => p.isActive).length ?? 0 },
+                    { label: selectedDay === today ? t('visits') : t('visitsDay', { date: shortDate(selectedDay) }), value: sitesForDay.length },
+                ].map(({ label, value }) => (
+                    <div key={label} className="flex min-h-24 min-w-0 flex-col justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+                        <span className="break-words text-xs text-zinc-400">{label}</span>
+                        <span className="text-2xl font-medium tabular-nums text-zinc-100">{value}</span>
                     </div>
                 ))}
             </div>
 
             {/* ── Totaux ── */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr]">
                 <div className="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">
+                    <p className="mb-1 text-xs text-zinc-400">
                         {selectedDay === today ? t('todayTotal') : t('dayTotal', { date: shortDate(selectedDay) })}
                     </p>
-                    <p className="text-2xl font-bold text-white">{formatDuration(totalToday)}</p>
+                    <p className="text-2xl font-medium tabular-nums text-zinc-100">{formatDuration(totalToday)}</p>
                 </div>
                 <div className="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
-                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">{t('historicTotal')}</p>
-                    <p className="text-2xl font-bold text-white">{formatDuration(totalHist)}</p>
+                    <p className="mb-1 text-xs text-zinc-400">{t('historicTotal')}</p>
+                    <p className="text-2xl font-medium tabular-nums text-zinc-100">{formatDuration(totalHist)}</p>
                 </div>
             </div>
 
@@ -408,7 +405,7 @@ const Analytics: React.FC = () => {
             <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
 
                 {/* Header */}
-                <div className="px-5 pt-5 pb-4 border-b border-zinc-800 space-y-3">
+                <div className="space-y-3 border-b border-zinc-800 p-4 sm:p-5">
                     <div className="flex items-start justify-between gap-4">
                         <div>
                             <h3 className="text-sm font-semibold text-white">{t('hourlyChart')}</h3>
@@ -431,7 +428,7 @@ const Analytics: React.FC = () => {
                             }}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold border transition-colors shrink-0 ${
                                 compareMode
-                                    ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300'
+                                    ? 'bg-zinc-800 border-amber-300/60 text-amber-200'
                                     : 'bg-zinc-800 border-zinc-700 text-zinc-400 hover:text-white'
                             }`}
                         >
@@ -730,7 +727,7 @@ const Analytics: React.FC = () => {
                             {t('todayVsAvg')}
                         </h3>
                         <p className="text-[10px] text-zinc-600 mb-4">
-                            {t('todayVsAvgDesc')}
+                            {t('todayVsAvgDesc', { avgLabel })}
                         </p>
 
                         {daysOfHistoryAvailable === 0 ? (
@@ -979,7 +976,7 @@ const Analytics: React.FC = () => {
                                                                 ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
                                                                 : 'border-zinc-700 bg-zinc-900 text-zinc-500 hover:border-emerald-500/40 hover:text-emerald-400'
                                                         }`}>
-                                                        <span>💼</span>
+                                                        <Briefcase size={14} strokeWidth={1.5} aria-hidden="true" />
                                                         <span>{isCustomProd ? t('productive') : t('markProductive')}</span>
                                                     </button>
                                                 )}
@@ -992,20 +989,17 @@ const Analytics: React.FC = () => {
                     </div>
                 </div>
                 <div>
-                    <div className="p-6 max-h-82 rounded-xl bg-gradient-to-b from-zinc-900 to-black border border-zinc-800 h-full flex flex-col items-center justify-center text-center relative overflow-hidden">
-                        <div className="absolute top-0 right-0 p-4 opacity-10">
-                            <Shield width={120} height={120} />
-                        </div>
-                        <div className="relative z-5 flex flex-col items-center">
-                            <div className="w-14 h-14 rounded-2xl bg-zinc-800 flex items-center justify-center mb-4">
-                                <ShieldCheck className="text-zinc-400" width="28" />
+                    <div className="flex h-full flex-col justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-start">
+                        <div className="flex flex-col items-start">
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-700">
+                                <ShieldCheck className="text-amber-300" size={18} strokeWidth={1.5} />
                             </div>
                             <h2 className="text-lg font-semibold text-white mb-2">{t('strictModeTitle')}</h2>
-                            <p className="text-xs text-zinc-500 mb-6 max-w-[200px]">
+                            <p className="mb-4 text-sm leading-relaxed text-zinc-400">
                                 {t('strictModeDesc')}
                             </p>
                             <button onClick={() => navigate('/strict-mode-settings')}
-                                className="px-5 py-2.5 bg-white hover:bg-zinc-200 text-black text-xs font-semibold rounded-lg transition-colors w-full max-w-[180px]">
+                                className="rounded-lg border border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-100 transition-colors hover:bg-zinc-800">
                                 {tc('configure')}
                             </button>
                         </div>
