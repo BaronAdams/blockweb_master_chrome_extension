@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
+  Ban,
   Calendar,
   CalendarCheck,
   CircleX,
@@ -50,44 +51,36 @@ type ProfileType = "daily" | "hourly" | "weekly" | "interval";
 
 const PROFILE_CONTENT: Record<ProfileType, {
   icon: React.ReactNode;
-  iconColor: string;
-  glowColor: string;
+
+
   title: string;
   description: (name: string) => string;
   badge: string;
   reason: string;
 }> = {
   daily: {
-    icon: <Sun className="text-amber-400" width="40" height="40" />,
-    iconColor: "text-amber-400",
-    glowColor: "bg-amber-500",
+    icon: <Sun size={28} strokeWidth={1.5} />,
     title: twh('dailyTitle'),
     description: (name: string) => twh('dailyDesc', { name }),
     badge: twh('dailyBadge'),
     reason: twh('dailyReason'),
   },
   hourly: {
-    icon: <Clock className="text-blue-400" width="40" height="40" />,
-    iconColor: "text-blue-400",
-    glowColor: "bg-blue-500",
+    icon: <Clock size={28} strokeWidth={1.5} />,
     title: twh('hourlyTitle'),
     description: (name: string) => twh('hourlyDesc', { name }),
     badge: twh('hourlyBadge'),
     reason: twh('hourlyReason'),
   },
   weekly: {
-    icon: <CalendarCheck className="text-violet-400" width="40" height="40" />,
-    iconColor: "text-violet-400",
-    glowColor: "bg-violet-500",
+    icon: <CalendarCheck size={28} strokeWidth={1.5} />,
     title: twh('weeklyTitle'),
     description: (name: string) => twh('weeklyDesc', { name }),
     badge: twh('weeklyBadge'),
     reason: twh('weeklyReason'),
   },
   interval: {
-    icon: <Calendar className="text-rose-400" width="40" height="40" />,
-    iconColor: "text-rose-400",
-    glowColor: "bg-rose-500",
+    icon: <Calendar size={28} strokeWidth={1.5} />,
     title: twh('intervalTitle'),
     description: (name: string) => twh('intervalDesc', { name }),
     badge: twh('intervalBadge'),
@@ -184,9 +177,7 @@ export default function App() {
     switch (blockInfo.reason) {
       case "adult":
         return {
-          icon: <ShieldAlert className="text-rose-400" width="40" height="40" />,
-          iconColor: "text-rose-400",
-          glowColor: "bg-rose-500",
+          icon: <ShieldAlert size={28} strokeWidth={1.5} />,
           title: t('adultBlocked'),
           description: t('adultDesc'),
           badge: t('adultBadge'),
@@ -200,9 +191,7 @@ export default function App() {
         };
       case "keyword":
         return {
-          icon: <Lock className="text-rose-400" width="40" height="40" />,
-          iconColor: "text-rose-400",
-          glowColor: "bg-rose-500",
+          icon: <Lock size={28} strokeWidth={1.5} />,
           title: t('restrictedAccess'),
           description: t('keywordDesc', { keyword: blockInfo.value }),
           badge: t('keywordBadge'),
@@ -220,8 +209,6 @@ export default function App() {
         const profileName = blockInfo.profileName ?? t('limiterProfile');
         return {
           icon: pc.icon,
-          iconColor: pc.iconColor,
-          glowColor: pc.glowColor,
           title: pc.title,
           description: pc.description(profileName),
           badge: pc.badge,
@@ -237,9 +224,7 @@ export default function App() {
       case "url":
       default:
         return {
-          icon: <Lock className="text-rose-400" width="40" height="40" />,
-          iconColor: "text-rose-400",
-          glowColor: "bg-rose-500",
+          icon: <Ban size={28} strokeWidth={1.5} />,
           title: t('restrictedAccess'),
           description: t('focusDesc'),
           badge: t('focusBadge'),
@@ -257,118 +242,81 @@ export default function App() {
   const content = getContent();
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden selection:bg-rose-500/30 selection:text-rose-200">
-
-      {/* Fond grille */}
-      <div className="absolute inset-0 bg-grid pointer-events-none z-0" />
-
-      {/* Logo */}
-      <div className="absolute top-0 left-0 w-full p-8 flex justify-center md:justify-start z-20">
-        <div className="flex group items-center gap-2.5 text-white opacity-80 hover:opacity-100 transition-opacity cursor-default">
-          <div className="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center group-hover:bg-amber-500/20 transition-all">
-            <img src={logo} className="w-7 h-7 object-cover" />
-          </div>
-          <span className="text-sm font-medium tracking-tight text-white" translate="no" id="logo-text">BlockWeb Master</span>
+    <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+      <header className="border-b border-white/10">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-2 px-4 sm:px-8" translate="no">
+          <img src={logo} className="h-8 w-8 object-cover" alt="" />
+          <span className="text-sm font-medium tracking-tight text-white" id="logo-text">BlockWeb Master</span>
         </div>
-      </div>
+      </header>
 
-      {/* Contenu principal */}
-      <main className="relative z-10 w-full max-w-lg px-6 flex flex-col items-center text-center">
-
-        {/* Illustration animée */}
-        {content && (
-          <div className="relative mb-10 flex items-center justify-center">
-            <div className={`absolute w-32 h-32 ${content.glowColor} rounded-full blur-[80px] opacity-20 glow-pulse`} />
-            <div className="relative w-24 h-24 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm flex items-center justify-center lock-float shadow-2xl shadow-rose-900/10">
-              {content.icon}
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-10 sm:px-8 sm:py-16">
+        <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 text-start sm:p-8" aria-labelledby="blocked-title">
+          {content && (
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#e9b75d] text-zinc-950" aria-hidden="true">
+                {content.icon}
+              </span>
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-amber-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e9b75d]" aria-hidden="true" />
+                {content.badge}
+              </span>
             </div>
-            <div className="absolute -right-4 top-0 bg-zinc-900 border border-zinc-800 py-1.5 px-3 rounded-full flex items-center gap-2 shadow-xl animate-[bounce_5s_infinite]">
-              <div className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-              <span className="text-xs text-zinc-400 font-medium">{content.badge}</span>
-            </div>
-          </div>
-        )}
-
-        {/* Titre */}
-        <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-white mb-4">
-          {content?.title ?? t('restrictedAccess')}
-        </h1>
-        <p className="text-zinc-400 text-lg leading-relaxed mb-10 max-w-md mx-auto font-light">
-          {content?.description}
-        </p>
-
-        {/* Carte détails */}
-        <div className="w-full bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden backdrop-blur-md mb-10 text-left">
-          <div className="border-b border-white/5 px-5 py-3 bg-white/[0.02]">
-            <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">{t('securityDetails')}</span>
-          </div>
-          <div className="p-5 space-y-4">
-
-            {/* Détail principal */}
-            {content?.detail && (
-              <>
-                <div className="flex items-start justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-zinc-800/50 text-zinc-400 border border-white/5 group-hover:border-zinc-700 transition-colors">
-                      {content.detail.icon}
-                    </div>
-                    <div>
-                      <p className="text-xs text-zinc-500 mb-0.5">{content.detail.label}</p>
-                      <p className={`text-sm text-zinc-200 ${content.detail.mono ? "font-mono tracking-tight" : "font-medium"}`}>
-                        {content.detail.value}
-                      </p>
-                    </div>
-                  </div>
-                  <CircleX className="text-rose-500/80 mt-2 shrink-0" width="18" />
-                </div>
-                <div className="w-full h-px bg-white/5" />
-              </>
-            )}
-
-            {/* Raison */}
-            <div className="flex items-start justify-between group">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-zinc-800/50 text-zinc-400 border border-white/5 group-hover:border-zinc-700 transition-colors">
-                  <Hourglass width="18" />
-                </div>
-                <div>
-                  <p className="text-xs text-zinc-500 mb-0.5">{t('blockingReason')}</p>
-                  <p className="text-sm text-zinc-200">{content?.reason}</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-          <button
-            onClick={() => history.back()}
-            className="w-full sm:w-auto px-6 py-3 bg-white text-black text-sm font-medium rounded-lg hover:bg-zinc-200 transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-          >
-            <ArrowLeft width="18" />
-            {t('goBack')}
-          </button>
-          <button
-            onClick={openDashboard}
-            className="w-full sm:w-auto px-6 py-3 bg-transparent border border-zinc-800 text-zinc-400 text-sm font-medium rounded-lg hover:text-white hover:border-zinc-600 transition-all duration-200 flex items-center justify-center gap-2"
-          >
-            <Settings width="18" />
-            {t('manageRules')}
-          </button>
-        </div>
-
-        {/* Citation aléatoire */}
-        <div className="mt-16">
-          <p className="text-[15px] italic font-serif tracking-wide text-zinc-500">
-            "{quote.text}"
-          </p>
-          {(quote.author && !quote.author.includes("quote")) && (
-            <p className="text-xs text-zinc-600 mt-2 not-italic font-sans">— {quote.author}</p>
           )}
-        </div>
 
+          <h1 id="blocked-title" className="text-3xl font-medium leading-tight tracking-tight text-zinc-100 sm:text-4xl">
+            {content?.title ?? t('restrictedAccess')}
+          </h1>
+          {content?.description && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{content.description}</p>}
+
+          {content && (
+            <div className="my-6 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-950">
+              <h2 className="border-b border-zinc-800 px-4 py-3 text-sm font-medium text-zinc-100">{t('securityDetails')}</h2>
+              <dl className="divide-y divide-zinc-800">
+                {content.detail && (
+                  <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3">
+                    <dt className="col-span-2 flex items-center gap-3 text-xs text-zinc-400">
+                      <span aria-hidden="true">{content.detail.icon}</span>{content.detail.label}
+                    </dt>
+                    <dd className={`col-start-2 break-words text-sm text-zinc-200 ${content.detail.mono ? 'font-mono' : ''}`}>
+                      <bdi>{content.detail.value}</bdi>
+                    </dd>
+                  </div>
+                )}
+                <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 px-4 py-3">
+                  <dt className="col-span-2 flex items-center gap-3 text-xs text-zinc-400">
+                    <Hourglass width={18} strokeWidth={1.5} aria-hidden="true" />{t('blockingReason')}
+                  </dt>
+                  <dd className="col-start-2 text-sm text-zinc-200">{content.reason}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <button
+              onClick={() => history.back()}
+              className="flex min-h-11 items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-white"
+            >
+              <ArrowLeft width={18} strokeWidth={1.5} className="rtl:-scale-x-100" aria-hidden="true" />
+              {t('goBack')}
+            </button>
+            <button
+              onClick={openDashboard}
+              className="flex min-h-11 items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
+            >
+              <Settings width={18} strokeWidth={1.5} aria-hidden="true" />
+              {t('manageRules')}
+            </button>
+          </div>
+        </section>
+
+        <figure className="mt-5 border-s-2 border-zinc-800 ps-4 text-sm leading-relaxed text-zinc-400">
+          <blockquote>“{quote.text}”</blockquote>
+          {quote.author && !quote.author.includes("quote") && (
+            <figcaption className="mt-1 text-xs text-zinc-400">{quote.author}</figcaption>
+          )}
+        </figure>
       </main>
     </div>
   );

@@ -18,11 +18,11 @@ const Sidebar: React.FC = () => {
     }
 
     return (
-        <aside className="w-64 bg-zinc-950 border-r border-white/5 flex flex-col justify-between h-full z-20 shrink-0 hidden md:flex">
+        <aside className="w-64 bg-zinc-900 border-e border-white/10 flex flex-col justify-between h-full z-20 shrink-0 hidden md:flex">
             <div>
                 {/* <!-- Logo --> */}
-                <div className="h-16 flex items-center gap-3 px-6 border-b border-white/5">
-                    <div className="w-9 h-9 rounded-[10px] bg-amber-500/10 border border-amber-500/25 flex items-center justify-center group-hover:bg-amber-500/20 transition-all">
+                <div className="h-16 flex items-center gap-3 px-6 border-b border-white/10">
+                    <div className="w-9 h-9 rounded-[10px] bg-zinc-950 border border-zinc-800 flex items-center justify-center">
                         <img src={logo} className="w-6 h-6 object-cover" />
                     </div>
                     <span id="logo-text" className="text-[15px] font-bold text-white tracking-tight" translate="no">
@@ -32,23 +32,23 @@ const Sidebar: React.FC = () => {
 
             {/* <!-- Navigation --> */}
             <nav className="p-4 space-y-1">
-                <button onClick={() => navigate('/')} id="nav-analytics" className={`tab-btn ${location.pathname == '/' && 'active'} w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-zinc-400 rounded-lg hover:bg-zinc-900 hover:text-zinc-200 transition-all`}>
+                <button onClick={() => navigate('/')} id="nav-analytics" aria-current={location.pathname === '/' ? 'page' : undefined} className={`tab-btn ${location.pathname == '/' ? 'active' : ''} w-full flex items-center gap-3 px-3 py-2 min-h-9 text-[13px] font-medium text-zinc-300 rounded-lg hover:bg-zinc-800 hover:text-zinc-100 transition-colors`}>
                     <ChartColumn width="18" className={location.pathname == '/' ? 'text-white' : ''} />
                     {t('analytics')}
                 </button>
-                <button onClick={() => navigate('/block-lists')} id="nav-lists" className={`tab-btn ${location.pathname == '/block-lists' && 'active'} w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-zinc-400 rounded-lg hover:bg-zinc-900 hover:text-zinc-200 transition-all`}>
+                <button onClick={() => navigate('/block-lists')} id="nav-lists" aria-current={location.pathname === '/block-lists' ? 'page' : undefined} className={`tab-btn ${location.pathname == '/block-lists' ? 'active' : ''} w-full flex items-center gap-3 px-3 py-2 min-h-9 text-[13px] font-medium text-zinc-300 rounded-lg hover:bg-zinc-800 hover:text-zinc-100 transition-colors`}>
                     <ListChecks width="18" className={location.pathname == '/block-lists' ? 'text-white' : ''} />
                     {t('blockLists')}
                 </button>
-                <button onClick={() => navigate('/profiles')} id="nav-profiles" className={`tab-btn ${location.pathname.includes('profile') && 'active'} w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-zinc-400 rounded-lg hover:bg-zinc-900 hover:text-zinc-200 transition-all`}>
+                <button onClick={() => navigate('/profiles')} id="nav-profiles" aria-current={location.pathname.includes('profile') ? 'page' : undefined} className={`tab-btn ${location.pathname.includes('profile') ? 'active' : ''} w-full flex items-center gap-3 px-3 py-2 min-h-9 text-[13px] font-medium text-zinc-300 rounded-lg hover:bg-zinc-800 hover:text-zinc-100 transition-colors`}>
                     <Hourglass width="18" className={location.pathname.includes('profile') ? 'text-white' : ''} />
                     {t('profiles')}
                 </button>
-                <button onClick={() => navigate('/pricing')} id="nav-pricing" className={`tab-btn ${location.pathname == '/pricing' && 'active'} w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-zinc-400 rounded-lg hover:bg-zinc-900 hover:text-zinc-200 transition-all`}>
+                <button onClick={() => navigate('/pricing')} id="nav-pricing" aria-current={location.pathname === '/pricing' ? 'page' : undefined} className={`tab-btn ${location.pathname == '/pricing' ? 'active' : ''} w-full flex items-center gap-3 px-3 py-2 min-h-9 text-[13px] font-medium text-zinc-300 rounded-lg hover:bg-zinc-800 hover:text-zinc-100 transition-colors`}>
                     <Tag width="18" className={location.pathname == '/pricing' ? 'text-white' : ''} />
                     {t('pricing')}
                 </button>
-                <button onClick={() => navigate('/strict-mode-settings')} id="nav-strict-mode-settings" className={`tab-btn ${location.pathname == '/strict-mode-settings' && 'active'} w-full flex items-center gap-3 px-3 py-2 text-xs font-medium text-zinc-400 rounded-lg hover:bg-zinc-900 hover:text-zinc-200 transition-all`}>
+                <button onClick={() => navigate('/strict-mode-settings')} id="nav-strict-mode-settings" aria-current={location.pathname === '/strict-mode-settings' ? 'page' : undefined} className={`tab-btn ${location.pathname == '/strict-mode-settings' ? 'active' : ''} w-full flex items-center gap-3 px-3 py-2 min-h-9 text-[13px] font-medium text-zinc-300 rounded-lg hover:bg-zinc-800 hover:text-zinc-100 transition-colors`}>
                     <Settings width="18" className={location.pathname == '/strict-mode-settings' ? 'text-white' : ''} />
                     {t('strictMode')}
                 </button>
@@ -56,25 +56,24 @@ const Sidebar: React.FC = () => {
         </div>
 
             {/* <!-- Bottom Section: Subscription & Profile --> */ }
-    <div className="border-t border-white/5">
+    <div className="border-t border-white/10">
         {/* <!-- Premium Banner --> */}
         <div className="p-4 pb-2">
-            <button onClick={handlePlanClick} id="sidebar-plan-card" className="group w-full p-3 rounded-xl bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 hover:border-amber-500/50 transition-all text-left relative overflow-hidden">
-                <div className="absolute inset-0 bg-amber-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <div className="flex items-center justify-between mb-1 relative z-10">
-                    <span className="text-xs font-medium text-white">{t('currentPlan')}</span>
-                    <span id="user-badge" className={state?.isPremium ? "text-[10px] bg-amber-500 text-black font-bold px-1.5 py-0.5 rounded" : "text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-400 border border-zinc-700"}>
+            <button onClick={handlePlanClick} id="sidebar-plan-card" className="w-full p-3 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-zinc-600 transition-colors text-start">
+                <div className="flex items-center justify-between mb-1 gap-2">
+                    <span className="text-[13px] font-medium text-zinc-100">{t('currentPlan')}</span>
+                    <span id="user-badge" className={state?.isPremium ? "text-[11px] text-amber-200 font-medium" : "text-[11px] text-zinc-400"}>
                         {state?.isPremium ? tc('pro') : tc('free')}
                     </span>
                 </div>
-                <p id="plan-cta" className="text-[10px] text-zinc-500 relative z-10">{state?.isPremium ? tc('manage') : tc('upgrade')}</p>
+                <p id="plan-cta" className="text-xs text-zinc-400">{state?.isPremium ? tc('manage') : tc('upgrade')}</p>
             </button>
         </div>
 
         {/* <!-- User Profile Button --> */}
         {state?.auth.isAuthenticated && (
             <div className="p-4 pt-2">
-                <button onClick={() => navigate('/account')} id="nav-account" className={`tab-btn ${location.pathname == '/account' && 'bg-zinc-900'} w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-zinc-900 transition-all group`}>
+                <button onClick={() => navigate('/account')} id="nav-account" aria-current={location.pathname === '/account' ? 'page' : undefined} className={`tab-btn ${location.pathname == '/account' && 'bg-zinc-900'} w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-zinc-800 transition-colors group`}>
                     <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center border border-zinc-700 text-zinc-400 group-hover:text-white overflow-hidden relative user-avatar-container">
                         {avatarUrl?.length ? (
                             <img id="sidebar-avatar-img" src={avatarUrl} className="w-full h-full object-cover" />
@@ -83,8 +82,8 @@ const Sidebar: React.FC = () => {
                                 <User width="16" id="sidebar-avatar-icon" />
                             )}
                     </div>
-                    <div className="text-left flex-1 min-w-0">
-                        <p id="sidebar-username" className="text-xs font-medium text-white truncate">{state?.auth?.userName}</p>
+                    <div className="text-start flex-1 min-w-0">
+                        <p id="sidebar-username" className="text-[13px] font-medium text-zinc-100 truncate">{state?.auth?.userName}</p>
                         <p className="text-[10px] text-zinc-500 truncate">{t('manageAccount')}</p>
                     </div>
                     <Settings width="18" className="text-zinc-600 group-hover:text-zinc-400" />
