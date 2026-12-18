@@ -596,6 +596,21 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
         switch (request.type) {
 
+            case 'COMPLETE_ONBOARDING': {
+                const goal = request.goal
+                if (goal != null && !['work', 'study', 'detox', 'personal'].includes(goal)) {
+                    sendResponse({ success: false })
+                    return
+                }
+                await setState({
+                    ...state,
+                    onboardingCompleted: true,
+                    ...(goal ? { onboardingGoal: goal } : {}),
+                })
+                sendResponse({ success: true })
+                return
+            }
+
             /* ── Tracking ── */
             case 'GET_ACTIVE_DOMAIN': {
                 sendResponse({ activeDomain })
