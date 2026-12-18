@@ -184,10 +184,10 @@ export default function App() {
     const goToPricing = () => chrome.tabs.create({ url: '/src/dashboard/index.html#/pricing' });
 
     return (
-        <div className="flex flex-col border border-white/10 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+        <div className="popup-shell flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
             {/* Header */}
-            <header className="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-zinc-900/50 backdrop-blur-md z-20">
+            <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-zinc-900">
                 <div className="flex items-center gap-2">
                     <img src={logo} className="w-7 h-7 object-cover" alt="logo" />
                     <span className="text-sm font-medium tracking-tight text-white">BlockWeb Master</span>
@@ -195,8 +195,8 @@ export default function App() {
                 <div className="flex items-center gap-1.5">
                     {isStrict && (
                         <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-rose-500/10 border border-rose-500/20">
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                            <span className="text-[9px] font-semibold text-rose-400 uppercase tracking-wider">Strict</span>
+                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                            <span className="text-[11px] font-medium text-rose-300">{t('strictMode')}</span>
                         </div>
                     )}
                     {!state?.auth.isAuthenticated && (
@@ -205,8 +205,8 @@ export default function App() {
                             {t('login')}
                         </button>
                     )}
-                    <button onClick={goToDashboard} title="Dashboard"
-                        className="p-1.5 rounded-md hover:bg-white/5 transition-colors text-zinc-500 hover:text-white">
+                    <button onClick={goToDashboard} title={t('dashboard')} aria-label={t('dashboard')}
+                        className="p-2 rounded-md hover:bg-white/5 transition-colors text-zinc-500 hover:text-white">
                         <ChartColumn width="18" />
                     </button>
                 </div>
@@ -223,7 +223,7 @@ export default function App() {
             )}
             {/* Suggestion blocage — site non encore bloqué, pas encore traité */}
             {tabIsWebPage === true && currentTabDomain && quickBlockStatus === 'idle' && !(state?.activeBlockedDomains ?? []).includes(currentTabDomain) && !isStrict && (
-                <div className="flex items-center gap-2.5 px-3 py-2 bg-rose-500/8 border-b border-rose-500/15">
+                <div className="flex items-center gap-2.5 px-3 py-2 bg-zinc-900 border-b border-zinc-800">
                     <SmartImage
                         src={`https://www.google.com/s2/favicons?domain=${currentTabDomain}&sz=32`}
                         fallbackSrc={globeIcon}
@@ -239,8 +239,8 @@ export default function App() {
                             {tc('no')}
                         </button>
                         <button onClick={quickBlockCurrentTab}
-                            className="px-2.5 py-1 bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-semibold rounded-md transition-colors flex items-center gap-1">
-                            <BanIcon fill='#fff' stroke='currentColor' className='text-rose-400' width="11" />
+                            className="px-2.5 py-1 border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-[11px] font-semibold rounded-md transition-colors flex items-center gap-1">
+                            <BanIcon strokeWidth={1.5} width="14" />
                             {t('blockCurrent')}
                         </button>
                     </div>
@@ -266,10 +266,10 @@ export default function App() {
             )}
 
             {/* Tabs */}
-            <nav className="flex items-center px-4 pt-3 pb-0 gap-5 border-b border-white/5 text-xs font-medium bg-black/20">
+            <nav className="flex items-center px-4 pt-2 gap-1 border-b border-white/10 text-xs font-medium bg-zinc-900">
                 {(['domains', 'keywords', 'whitelist'] as const).map(tab => (
-                    <button key={tab} onClick={() => setActiveTab(tab)}
-                        className={`pb-2.5 border-b-2 transition-colors flex items-center gap-1.5 ${activeTab === tab ? 'border-white text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'
+                    <button key={tab} aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}
+                        className={`min-h-9 px-2 border-b-2 text-start transition-colors flex items-center gap-1.5 ${activeTab === tab ? 'border-amber-400 text-white' : 'border-transparent text-zinc-400 hover:text-zinc-200'
                             }`}>
                         {tab === 'domains' ? t('domains') : tab === 'keywords' ? t('keywords') : t('whitelist')}
                         {tab === 'whitelist' && !isPremium && (
@@ -290,7 +290,7 @@ export default function App() {
                                 onKeyDown={e => { if (e.key === 'Enter') addDomain(); }}
                                 placeholder={isDomainLimitReached ? t('limitReached') : t('addDomain')}
                                 disabled={isDomainLimitReached || isStrict}
-                                className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-all placeholder:text-zinc-600 disabled:opacity-40" />
+                                className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-colors placeholder:text-zinc-600 disabled:opacity-40" />
                             <Globe className="absolute left-3 top-[7.6px] text-zinc-600" width="15" />
                             <button onClick={addDomain} disabled={isDomainLimitReached || isStrict}
                                 className="absolute right-2.5 top-[7.6px] p-0.5 text-zinc-500 hover:text-white disabled:opacity-40 transition-colors">
@@ -308,7 +308,7 @@ export default function App() {
                         )}
                         <ul className="space-y-1.5 max-h-44 overflow-y-auto">
                             {(state?.activeBlockedDomains.length ?? 0) === 0 ? (
-                                <li className="flex flex-col items-center py-8 text-zinc-700 border border-dashed border-zinc-800 rounded-lg gap-2">
+                                <li className="flex flex-col items-center py-8 text-zinc-400 border border-zinc-800 rounded-lg gap-2">
                                     <Globe width="22" />
                                     <span className="text-xs">{t('noDomain')}</span>
                                 </li>
@@ -324,7 +324,7 @@ export default function App() {
                                     </div>
                                     <button disabled={isStrict}
                                         onClick={() => sendToBackground({ type: 'REMOVE_DOMAIN', domain })}
-                                        className="text-zinc-700 hover:text-rose-500 disabled:cursor-not-allowed transition-colors opacity-0 group-hover:opacity-100">
+                                        className="text-zinc-700 hover:text-rose-500 disabled:cursor-not-allowed transition-colors opacity-70 group-hover:opacity-100 focus-visible:opacity-100">
                                         <Trash2 width="13" />
                                     </button>
                                 </li>
@@ -356,7 +356,7 @@ export default function App() {
                                 onKeyDown={e => { if (e.key === 'Enter') addKeyword(); }}
                                 placeholder={isKeywordLimitReached ? t('limitReached') : t('addKeyword')}
                                 disabled={isKeywordLimitReached || isStrict}
-                                className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-all placeholder:text-zinc-600 disabled:opacity-40" />
+                                className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-colors placeholder:text-zinc-600 disabled:opacity-40" />
                             <FileType className="absolute left-3 top-[7.6px] text-zinc-600" width="15" />
                             <button onClick={addKeyword} disabled={isKeywordLimitReached || isStrict}
                                 className="absolute right-2.5 top-[7.6px] p-0.5 text-zinc-500 hover:text-white disabled:opacity-40 transition-colors">
@@ -374,7 +374,7 @@ export default function App() {
                         )}
                         <ul className="space-y-1.5 max-h-44 overflow-y-auto">
                             {(state?.activeBlockedKeywords.length ?? 0) === 0 ? (
-                                <li className="flex flex-col items-center py-8 text-zinc-700 border border-dashed border-zinc-800 rounded-lg gap-2">
+                                <li className="flex flex-col items-center py-8 text-zinc-400 border border-zinc-800 rounded-lg gap-2">
                                     <Hash width="22" />
                                     <span className="text-xs">{t('noKeyword')}</span>
                                 </li>
@@ -386,7 +386,7 @@ export default function App() {
                                     </div>
                                     <button disabled={isStrict}
                                         onClick={() => sendToBackground({ type: 'REMOVE_KEYWORD', keyword })}
-                                        className="text-zinc-700 hover:text-rose-500 disabled:cursor-not-allowed transition-colors opacity-0 group-hover:opacity-100">
+                                        className="text-zinc-700 hover:text-rose-500 disabled:cursor-not-allowed transition-colors opacity-70 group-hover:opacity-100 focus-visible:opacity-100">
                                         <Trash2 width="13" />
                                     </button>
                                 </li>
@@ -431,7 +431,7 @@ export default function App() {
                                         onKeyDown={e => { if (e.key === 'Enter') addWhitelistEntry(); }}
                                         placeholder={t('addWhitelist')}
                                         disabled={isStrict}
-                                        className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-all placeholder:text-zinc-600 disabled:opacity-40" />
+                                        className="w-full bg-zinc-900/50 border border-zinc-800 text-white text-xs rounded-lg pl-9 pr-9 py-2.5 outline-none focus:border-zinc-600 transition-colors placeholder:text-zinc-600 disabled:opacity-40" />
                                     <ShieldCheck className="absolute left-3 top-[7.6px] text-zinc-600" width="15" />
                                     <button onClick={addWhitelistEntry} disabled={isStrict}
                                         className="absolute right-2.5 top-[7.6px] p-0.5 text-zinc-500 hover:text-white disabled:opacity-40 transition-colors">
@@ -439,7 +439,7 @@ export default function App() {
                                     </button>
                                 </div>
                                 {(state?.whitelist.length ?? 0) === 0 ? (
-                                    <div className="flex flex-col items-center py-6 text-zinc-700 border border-dashed border-zinc-800 rounded-lg gap-2">
+                                    <div className="flex flex-col items-center py-6 text-zinc-400 border border-zinc-800 rounded-lg gap-2">
                                         <ShieldCheck width="22" />
                                         <span className="text-xs">{t('noWhitelist')}</span>
                                     </div>
@@ -448,7 +448,7 @@ export default function App() {
                                         <span className="text-xs text-zinc-300">{w}</span>
                                         <button
                                             onClick={() => sendToBackground({ type: 'REMOVE_WHITE', index: i })}
-                                            className="text-zinc-700 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all">
+                                            className="text-zinc-700 hover:text-rose-500 opacity-70 group-hover:opacity-100 focus-visible:opacity-100 transition-colors">
                                             <Trash2 width="13" />
                                         </button>
                                     </div>
@@ -460,16 +460,16 @@ export default function App() {
             </main>
 
             {/* Footer */}
-            <footer className="bg-zinc-900/80 backdrop-blur-md border-t border-white/5 p-4 z-20 space-y-3">
+            <footer className="bg-zinc-900 border-t border-white/10 p-4 space-y-3">
 
                 {/* Countdown si actif */}
                 {remaining ? (
-                    <div className="bg-zinc-950/80 rounded-xl border border-rose-500/20 overflow-hidden">
-                        <div className="h-0.5 bg-rose-500 animate-pulse" />
+                    <div className="bg-zinc-950 rounded-xl border border-zinc-700 overflow-hidden">
+                        <div className="h-0.5 bg-amber-400" />
                         <div className="px-3 py-2.5">
                             <div className="flex items-center gap-1.5 mb-2">
-                                <LockIcon fill='currentColor' stroke='#18181B' className="text-rose-400" width="12" />
-                                <span className="text-[9px] font-semibold text-rose-300 uppercase tracking-wider">{t('strictActive')}</span>
+                                <LockIcon fill='currentColor' stroke='#18181B' className="text-amber-300" width="12" />
+                                <span className="text-xs font-medium text-amber-200">{t('strictActive')}</span>
                             </div>
                             <div className="grid grid-cols-4 gap-1">
                                 {[
@@ -492,15 +492,15 @@ export default function App() {
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-1.5">
                                 <ShieldAlertIcon fill='currentColor' stroke='#18181B' className="text-zinc-500" width="15" />
-                                <span className="text-[10px] font-medium text-zinc-400">{t('strictMode')}</span>
+                                <span className="text-xs font-medium text-zinc-200">{t('strictMode')}</span>
                             </div>
-                            <span className="text-[9px] text-zinc-600 bg-zinc-900 px-1.5 py-0.5 rounded border border-zinc-800">
+                            <span className="text-[11px] text-zinc-400">
                                 {tc('max')} {isPremium ? `30${tc('dayShrt')}` : `24${tc('hourShrt')}`}
                             </span>
                         </div>
                         <div className="grid grid-cols-3 gap-1.5">
                             <div>
-                                <p className="text-[9px] text-zinc-600 text-center mb-0.5">{tc('days')}</p>
+                                <p className="text-[11px] text-zinc-400 text-center mb-1">{tc('days')}</p>
                                 <select value={days} onChange={e => handleDays(e.target.value)}
                                     className="w-full bg-zinc-950 border border-zinc-800 text-white text-[10px] rounded-lg py-2 outline-none cursor-pointer text-center appearance-none">
                                     {!isPremium
@@ -510,7 +510,7 @@ export default function App() {
                                 </select>
                             </div>
                             <div>
-                                <p className="text-[9px] text-zinc-600 text-center mb-0.5">{tc('hours')}</p>
+                                <p className="text-[11px] text-zinc-400 text-center mb-1">{tc('hours')}</p>
                                 <select value={hours} onChange={e => handleHours(e.target.value)}
                                     disabled={(!isPremium && days >= 1) || (isPremium && days >= 30)}
                                     className="w-full disabled:opacity-30 bg-zinc-950 border border-zinc-800 text-white text-[10px] rounded-lg py-2 outline-none cursor-pointer text-center appearance-none">
@@ -518,7 +518,7 @@ export default function App() {
                                 </select>
                             </div>
                             <div>
-                                <p className="text-[9px] text-zinc-600 text-center mb-0.5">{tc('minutes')}</p>
+                                <p className="text-[11px] text-zinc-400 text-center mb-1">{tc('minutes')}</p>
                                 <select value={mins} onChange={e => handleMins(e.target.value)}
                                     disabled={(!isPremium && days >= 1) || (isPremium && days >= 30)}
                                     className="w-full disabled:opacity-30 bg-zinc-950 border border-zinc-800 text-white text-[10px] rounded-lg py-2 outline-none cursor-pointer text-center appearance-none">
@@ -527,8 +527,8 @@ export default function App() {
                             </div>
                         </div>
                         <button onClick={confirmStrict} disabled={isZeroDuration}
-                            className="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-rose-600 hover:bg-rose-500 text-white">
-                            <ShieldAlertIcon fill='currentColor' stroke="#E11D48" width="16" />
+                            className="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed bg-[#e9b75d] hover:bg-[#f0c984] text-zinc-950">
+                            <ShieldAlertIcon strokeWidth={1.5} width="16" />
                             {t('activateStrict')}
                         </button>
                     </div>
@@ -542,14 +542,14 @@ export default function App() {
                     </button>
                 ) : (
                     <button onClick={goToPricing}
-                        className="w-full py-2.5 rounded-xl premium-gradient text-black font-semibold text-xs flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(245,158,11,0.2)] hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] transition-all">
+                        className="w-full py-2.5 rounded-lg border border-zinc-700 hover:bg-zinc-800 text-zinc-200 font-medium text-xs flex items-center justify-center gap-2 transition-colors">
                         <CrownIcon width="15" />
                         {t('goPremium')}
                     </button>
                 )}
 
                 <p className="text-center text-[9px] text-zinc-700">
-                    v1.1.0 • <span className="hover:text-zinc-500 cursor-pointer">{tc('support')}</span>
+                    v{chrome.runtime.getManifest().version} · {tc('support')}
                 </p>
             </footer>
 

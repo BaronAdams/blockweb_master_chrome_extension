@@ -1,5 +1,5 @@
 body {
-  background-color: #050505;
+  background-color: #18181b;
   color: #e5e5e5;
   width: 380px;
   overflow: hidden;
@@ -29,29 +29,9 @@ body {
   background: #555;
 }
 
-.premium-gradient {
-  background: linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%);
-}
-
-.tab-content {
-  display: none;
-  animation: fadeIn 0.2s ease-out;
-}
-
-.tab-content.active {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.popup-shell :is(button, input, select):focus-visible {
+  outline: 2px solid #e9b75d;
+  outline-offset: 2px;
 }
 
 /* Custom Select styling to hide default arrow in some browsers and style it */

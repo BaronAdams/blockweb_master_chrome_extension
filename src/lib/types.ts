@@ -116,6 +116,8 @@ export type Profile = {
 
 // ─── Extension State ──────────────────────────────────────────────────────────
 
+export type OnboardingGoal = 'work' | 'study' | 'detox' | 'personal';
+
 export type State = {
   auth:         AuthState;
   subscription: SubscriptionState;
@@ -154,5 +156,6 @@ export type State = {
    */
   customProductivitySites: string[];
   onboardingCompleted: boolean;
+  onboardingGoal?: OnboardingGoal;
   welcomeShown: boolean;
 };
